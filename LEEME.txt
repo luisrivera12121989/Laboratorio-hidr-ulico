@@ -1,0 +1,11 @@
+Laboratorio de simbología hidráulica - paquete PWA (creador: Luis Rivera)
+
+Contenido: index.html, manifest.webmanifest, sw.js y carpeta icons/ (logo en 192, 512, maskable, apple-touch y favicon).
+
+Cómo publicarla (necesita HTTPS; localhost sirve para probar):
+1. Sube TODA la carpeta, sin cambiar la estructura, a un hosting estático: Netlify (arrastrar la carpeta), GitHub Pages, Cloudflare Pages o tu propio sitio (por ejemplo una subcarpeta de eppchile.cl).
+2. Abre la dirección en Chrome (Android o computador) o Safari (iPhone).
+3. Instalar: botón "Instalar app" de la página, o menú del navegador > "Instalar aplicación" / "Añadir a pantalla de inicio".
+Después de la primera visita funciona sin conexión.
+
+Para actualizar: cambia el texto V='simbologia-v1' en sw.js (por ejemplo a v2) al subir una versión nueva, para que se renueve la copia guardada.

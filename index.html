@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Laboratorio de simbología hidráulica</title>
+<meta name="claude:search" content="Laboratorio interactivo de simbología hidráulica y neumática ISO 1219: biblioteca de símbolos con explicación, pizarra para colocar bombas, válvulas y cilindros, conectarlos y simular presión y movimiento, y preguntas tipo test. Parecido a un simulador de circuitos hidráulicos.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Simbología">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#f6f4ee;--fg:#1b1b1b;--card:#fff;--ln:#d9d3c2;--ac:#f2a900;--p:#d93025;--t:#1a73e8;--ok:#188038;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17160f;--fg:#eee;--card:#23221a;--ln:#4a4636;--t:#6ea8fe;--p:#ff6b5e;--ok:#5bd18a}}
+:root[data-theme="dark"]{--bg:#17160f;--fg:#eee;--card:#23221a;--ln:#4a4636;--t:#6ea8fe;--p:#ff6b5e;--ok:#5bd18a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{background:var(--ac);color:#111;padding:10px 14px}h1{font-size:17px;margin:0 0 8px}
+nav{display:flex;gap:6px}nav button{flex:1}
+button{font:inherit;padding:7px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--fg);margin:2px}
+button.on{background:#111;color:var(--ac)}
+main{padding:12px;max-width:980px;margin:auto}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cd{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px}
+.cd svg{width:100%;height:72px}.cd h3{margin:4px 0;font-size:14px}.cd p{margin:0 0 6px;font-size:13px}
+.tag{font-size:11px;color:var(--t)}
+svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f{fill:currentColor}.tx{fill:currentColor;stroke:none;font-size:10px}.ds{stroke-dasharray:5 3}
+.hl{fill:var(--ac);opacity:.4;stroke:none}
+#b{width:100%;background:var(--card);border:1px solid var(--ln);border-radius:10px;touch-action:none}
+.bx{fill:transparent;stroke:none}.pt{fill:var(--card);stroke:var(--t)}.pd{fill:var(--ac)}
+.sl .bx{stroke:var(--ac);stroke-dasharray:4 3}.op{color:#e8710a}
+.w{stroke-width:3}.rd{stroke:var(--p)}.bl{stroke:var(--t)}.gr{stroke:var(--ok)}.gy{stroke:#999}
+.wh{stroke:transparent;stroke-width:14}
+.fl{stroke-dasharray:9 5;animation:d .5s linear infinite}@keyframes d{to{stroke-dashoffset:-14}}
+#st{background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:8px;margin:8px 0}
+.qo{display:block;width:100%;text-align:left}.qo.ok{background:var(--ok);color:#fff}.qo.no{background:var(--p);color:#fff}
+.qs{width:140px;height:80px}small{opacity:.75}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:8px}.top h1{flex:1;margin:0;font-size:15px}.top button{margin:0;white-space:nowrap}
+#dw{position:fixed;inset:0;background:#0006;z-index:10}.pn{width:min(300px,85vw);height:100%;background:var(--card);padding:calc(12px + env(safe-area-inset-top,0px)) 12px 12px;overflow:auto}
+.pn button{display:block;width:100%;text-align:left;margin:3px 0}.pn h4{margin:14px 0 4px;font-size:12px;opacity:.7;text-transform:uppercase}
+#md{position:fixed;inset:0;background:#0007;z-index:11;display:flex;align-items:center;justify-content:center;padding:16px}#md[hidden]{display:none}.md{background:var(--card);border-radius:12px;padding:16px;max-width:420px}
+nav button{font-size:13px;padding:7px 4px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><marker id="h" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L7 4L0 7z" fill="currentColor" stroke="none"/></marker></defs></svg>
+<header><div class="top"><button id="mn">☰ Menú</button><h1>Laboratorio de simbología hidráulica</h1><button id="ins">Instalar app</button></div>
+<nav><button data-t="hm" class="on">Inicio</button><button data-t="lib">Símbolos</button><button data-t="bd">Pizarra</button><button data-t="th">Teoría</button><button data-t="qz">Preguntas</button></nav></header>
+<aside id="dw" hidden></aside>
+<div id="md" hidden><div class="md"><h3>Instalar la app</h3><p>Si tu navegador lo permite, al tocar “Instalar app” aparece el aviso de instalación. Si no aparece:</p><p><b>Android (Chrome):</b> menú ⋮ → “Instalar aplicación” o “Añadir a la pantalla principal”.<br><b>iPhone o iPad (Safari):</b> botón Compartir → “Añadir a pantalla de inicio”.<br><b>Computador (Chrome o Edge):</b> ícono de instalar en la barra de direcciones.</p><p><small>Abre el enlace directamente en el navegador (no dentro de otra app) para que aparezca la opción. Necesita conexión a internet.</small></p><button id="mc">Entendido</button></div></div>
+<main>
+<section id="hm"><div style="text-align:center"><img class="lg" src="icons/icon-192.png" width="120" height="120" alt="Logo Simbología Hidráulica"></div><h3>Ruta de estudio</h3><div class="g">
+<div class="cd"><h3>1. Teoría</h3><p>Qué es fluido, presión y flujo, con calculadora de cilindro.</p><button data-go="th">Abrir</button></div>
+<div class="cd"><h3>2. Símbolos</h3><p>Biblioteca con explicación de cada símbolo, buscador y categorías.</p><button data-go="lib">Abrir</button></div>
+<div class="cd"><h3>3. Pizarra</h3><p>Coloca componentes, conéctalos y mira la presión y el movimiento.</p><button data-go="bd">Abrir</button></div>
+<div class="cd"><h3>4. Preguntas</h3><p>Test para comprobar lo aprendido, con explicación de cada respuesta.</p><button data-go="qz">Abrir</button></div>
+</div>
+<h3 id="ab">Acerca del creador</h3><div class="g">
+<div class="cd"><h3>Luis Rivera</h3><p>Creador de esta app. Con formación en ingeniería, armó este laboratorio para aprender la simbología hidráulica y neumática (ISO 1219) de forma práctica: ver cada símbolo explicado, armar circuitos y ponerse a prueba.</p></div>
+<div class="cd"><h3>Sobre EPPChile</h3><p>Luis es fundador de EPPChile, proveedor B2B de elementos de protección personal para minería, construcción e industria, con operación en Santiago y Antofagasta. El contenido técnico de esta app es independiente de la empresa.</p><a href="https://eppchile.cl" target="_blank" rel="noopener">eppchile.cl</a></div>
+<div class="cd"><h3>Aviso</h3><p>Material educativo. No reemplaza los manuales ni los procedimientos del fabricante de cada equipo.</p></div>
+</div></section>
+<section id="lib" hidden><p>Símbolos hidráulicos y neumáticos; usa el buscador. Según ISO 1219 / UNE 101-149-86. En válvulas, cada cuadrado es una posición y las vías se dibujan en reposo. Numeración: P = 1, trabajo A/B = 2/4, escapes R/S/T = 3/5, mando X/Y/Z = 10/12/14. Los símbolos con botón se pueden usar en la pizarra.</p><input id="sq" placeholder="Buscar símbolo (válvula, cilindro, filtro…)" style="width:100%;padding:8px;margin:6px 0;font:inherit"><div class="g" id="gl"></div></section>
+<section id="bd" hidden>
+<div id="pal"></div>
+<div><button id="demo">Cargar ejemplo</button><button id="clr">Limpiar</button><button id="dl">Modo borrar: no</button></div>
+<small>Toca un puerto (círculo) y luego otro para conectarlos. Arrastra para mover. Toca un componente para ver sus controles. En modo borrar, toca un componente o un cable.</small>
+<div id="st"></div><div id="ct"></div>
+<svg id="b" viewBox="0 0 760 460"></svg>
+<small>Rojo: presión · Azul: retorno a tanque · Verde: circulación libre · Gris: sin flujo · Naranja: alivio abierto.</small>
+</section>
+<section id="th" hidden><div class="g">
+<div class="cd"><h3>El fluido</h3><p>En hidráulica es un líquido, normalmente aceite mineral, casi incompresible: transmite potencia, lubrica, refrigera, sella y arrastra contaminantes. Su propiedad clave es la viscosidad (resistencia a fluir): muy alta causa pérdidas y cavitación, muy baja causa fugas y desgaste. La mayoría de las fallas vienen de partículas y agua en el aceite. En neumática el fluido es aire, que sí se comprime.</p></div>
+<div class="cd"><h3>Presión</h3><p>Fuerza por unidad de área: p = F / A. Unidades: 1 bar = 100 kPa ≈ 14,5 psi. La bomba no crea presión: la presión nace de la resistencia al flujo (la carga o una restricción). Por eso la válvula de alivio fija el máximo. Por la ley de Pascal, la presión se transmite igual en todas las direcciones del fluido confinado. El manómetro mide presión manométrica (sobre la atmosférica).</p></div>
+<div class="cd"><h3>Flujo o caudal</h3><p>Volumen de fluido que pasa por segundo o minuto: Q en L/min o GPM. Lo entrega la bomba (Q = desplazamiento × rpm × rendimiento volumétrico) y define la velocidad del actuador: v = Q / A. Más presión no mueve más rápido; más caudal sí. Valores de referencia de velocidad en líneas: succión ≈ 0,6–1,2 m/s, retorno ≈ 2–4 m/s, presión ≈ 3–6 m/s.</p></div>
+<div class="cd"><h3>Potencia hidráulica</h3><p>P (kW) = presión (bar) × caudal (L/min) / 600. Fuerza y velocidad de un cilindro: F = p × A y v = Q / A. Toda caída de presión sin trabajo útil (orificios, válvulas, mangueras largas) se convierte en calor, por eso existe el enfriador.</p></div>
+<div class="cd"><h3>Flujo laminar, turbulento y cavitación</h3><p>Laminar: capas ordenadas y poca pérdida. Turbulento: remolinos, más pérdida y calor, típico con velocidad alta o cambios bruscos de sección. Cavitación: si la presión en la succión baja demasiado, se forman burbujas que implosionan y dañan la bomba. Aireación: aire en el aceite, causa ruido y espuma.</p></div>
+<div class="cd"><h3>Cómo se ve en la pizarra</h3><p>Rojo: línea con presión. Azul: retorno a tanque. Verde: la bomba descarga libre (flujo sin presión). Si el actuador se mueve, hay flujo y presión de trabajo; si se detiene, el flujo se va por el alivio y la presión sube al ajuste. Sin alivio la presión sube sin control.</p></div>
+<div class="cd"><h3>Seguridad</h3><p>La presión residual puede quedar atrapada en líneas, cilindros y acumuladores aunque el equipo esté apagado: descargar antes de abrir. Una fuga fina a alta presión puede inyectar aceite bajo la piel: nunca buscarla con la mano. Seguir siempre el procedimiento y la leyenda del manual de la máquina.</p></div>
+<div class="cd"><h3>Calculadora de cilindro</h3><label>Presión (bar) <input id="k1" type="number" value="150"></label><label>Ø émbolo (mm) <input id="k2" type="number" value="80"></label><label>Ø vástago (mm) <input id="k3" type="number" value="45"></label><label>Caudal (L/min) <input id="k4" type="number" value="40"></label><p id="ko"></p></div>
+</div></section>
+<section id="qz" hidden></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ar=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" marker-end="url(#h)" />`;
+const bk=(x,y,d)=>`<path d="M${x} ${y}V${y+d*5}M${x-4} ${y+d*5}H${x+4}" />`;
+const TX=(x,y,t)=>`<text x=${x} y=${y} class=tx>${t}</text>`;
+const C={
+pump:{n:'Bomba fija',w:60,h:84,p:{P:[30,4,'u']},s:{on:1},d:()=>`<circle cx=30 cy=44 r=20 /><path class=f d="M30 24L21 46H39z" /><path d="M30 24V4M30 64V74M22 74V80H38V74M50 42H60M50 46H60" />`},
+tank:{n:'Tanque',w:60,h:40,p:{T:[30,0,'u']},s:{},d:()=>`<path d="M30 0V24M12 16V38H48V16" />`},
+rel:{n:'Válvula de alivio',w:70,h:80,p:{I:[30,80,'d'],O:[30,0,'u']},s:{set:140},d:s=>`<path d="M15 20H45V60H15zM30 0V20M30 60V80M24 54V26" marker-end="url(#h)" /><path d="M45 40H50L53 34 59 46 65 34 68 40" /><path class=ds d="M30 70H6V40H15" />${TX(36,16,s.set+' bar')}`},
+dcv:{n:'Válvula 4/3',w:120,h:84,p:{A:[53,0,'u'],B:[67,0,'u'],P:[53,84,'d'],T:[67,84,'d']},s:{pos:0,ct:'c'},
+ l:s=>s.pos==1?[['P','A'],['B','T']]:s.pos==2?[['P','B'],['A','T']]:s.ct=='t'?[['P','T']]:s.ct=='o'?[['P','A'],['P','B'],['P','T']]:[],
+ d:s=>`<rect x=${[46,74,18][s.pos]} y=28 width=28 height=28 class=hl /><path d="M18 28H102V56H18zM46 28V56M74 28V56M53 0V28M67 0V28M53 56V84M67 56V84M18 42H8V34M102 42H112V34" />${ar(25,56,39,28)+ar(25,28,39,56)+ar(81,56,81,28)+ar(95,28,95,56)}${s.ct=='c'?bk(53,28,1)+bk(67,28,1)+bk(53,56,-1)+bk(67,56,-1):s.ct=='t'?bk(53,28,1)+bk(67,28,1)+'<path d="M53 56V46H67V54" marker-end="url(#h)" />':'<path d="M53 28V56M67 28V56M53 42H67" />'}${TX(43,10,'A')+TX(70,10,'B')+TX(43,80,'P')+TX(70,80,'T')}`},
+cyl:{n:'Cilindro doble efecto',w:120,h:60,p:{C:[24,0,'u'],R:[66,0,'u']},s:{x:0},d:s=>{const x=16+58*s.x;return `<path d="M10 20H80V50H10zM24 0V20M66 0V20M${x} 20V50M${x} 33H116M${x} 37H116" />`}},
+mot:{n:'Motor hidráulico',w:62,h:84,p:{A:[30,4,'u'],B:[30,80,'d']},s:{a:0},d:s=>`<circle cx=30 cy=44 r=20 /><path class=f d="M22 28H38L30 42z" /><path d="M30 4V24M30 64V80M50 42H60M50 46H60" /><path d="M30 44V58" transform="rotate(${s.a} 30 44)" />`},
+chk:{n:'Antirretorno',w:60,h:50,p:{I:[0,25,'l'],O:[60,25,'r']},s:{},l:()=>[['I','O',1]],d:()=>`<path d="M0 25H20M20 25L30 17M20 25L30 33M40 25H60" /><circle cx=35 cy=25 r=5 />`},
+flt:{n:'Filtro',w:60,h:50,p:{I:[0,25,'l'],O:[60,25,'r']},s:{},l:()=>[['I','O']],d:()=>`<path d="M0 25H16M44 25H60M30 9L46 25 30 41 14 25z" /><path class=ds d="M30 9V41" />`},
+gau:{n:'Manómetro',w:40,h:64,p:{G:[20,64,'d']},s:{},d:(s,R,c)=>`<circle cx=20 cy=22 r=14 /><path d="M20 36V64M14 28L26 16" />${TX(36,50,R.pr(c.id+'.G')+' bar')}`},
+v22:{n:'Válvula 2/2 solenoide',w:100,h:84,p:{A:[59,0,'u'],P:[59,84,'d']},s:{on:0},l:s=>s.on?[['P','A']]:[],d:s=>`<rect x=${s.on?20:46} y=28 width=26 height=28 class=hl /><path d="M20 28H72V56H20zM46 28V56M59 0V28M59 56V84M8 33H20V51H8zM8 51L20 33M72 42H76L78 37 82 47 86 37 90 42" />${ar(33,56,33,28)+bk(59,28,1)+bk(59,56,-1)+TX(63,10,'A')+TX(63,80,'P')}`},
+v32:{n:'Válvula 3/2 solenoide',w:100,h:84,p:{A:[52,0,'u'],P:[52,84,'d'],T:[66,84,'d']},s:{on:0},l:s=>s.on?[['P','A']]:[['A','T']],d:s=>`<rect x=${s.on?20:46} y=28 width=26 height=28 class=hl /><path d="M20 28H72V56H20zM46 28V56M52 0V28M52 56V84M66 56V84M8 33H20V51H8zM8 51L20 33M72 42H76L78 37 82 47 86 37 90 42" />${ar(33,56,33,28)+bk(39,56,-1)+ar(52,28,66,56)+bk(52,56,-1)+TX(56,10,'A')+TX(42,80,'P')+TX(69,80,'T')}`},
+sqs:{n:'Válvula de secuencia',w:90,h:80,p:{I:[30,80,'d'],O:[30,0,'u']},s:{set:100},d:s=>`<path d="M15 20H45V60H15zM30 0V20M30 60V80M24 54V26" marker-end="url(#h)" /><path d="M45 40H50L53 34 59 46 65 34 68 40" /><path class=ds d="M30 70H6V40H15" />${TX(36,16,s.set+' bar')}`},
+rdv:{n:'Válvula reductora',w:90,h:80,p:{I:[30,80,'d'],O:[30,0,'u']},s:{set:60},d:s=>`<path d="M15 20H45V60H15zM30 0V20M30 60V80M30 54V26" marker-end="url(#h)" /><path d="M45 40H50L53 34 59 46 65 34 68 40" /><path class=ds d="M30 10H6V40H15" />${TX(36,16,s.set+' bar')}`},
+rl2:{n:'Limitadora pilotada',w:110,h:80,p:{I:[29,80,'d'],O:[29,0,'u']},s:{set:140},d:s=>`<path d="M10 24H48V60H10zM29 0V24M29 60V80M21 54V30" marker-end="url(#h)" /><path d="M62 28H80V50H62zM71 28V10H29M100 39H96L94 35 90 43 86 35 84 39H80" /><path class=ds d="M29 70H4V42H10M48 42H62" />${TX(52,76,s.set+' bar')}`}
+};
+const L=[],LM={};
+const reg=(id,n,cat,desc,vb,svg,add)=>{const o={id,n,cat,desc,vb,svg,add};L.push(o);LM[id]=o};
+const D0={pr:()=>0};
+const bd=(id,cat,desc)=>{const k=C[id];reg(id,k.n,cat,desc,`0 0 ${k.w} ${k.h}`,k.d(k.s,D0,{id:'x'}),1)};
+bd('pump','Hidráulica','Bomba de caudal unidireccional. El triángulo relleno apunta a la salida; la doble línea es el eje. Entrega caudal, no presión: la presión la crea la resistencia del circuito.');
+bd('tank','Hidráulica','Depósito o retorno a tanque. El aceite regresa a presión casi nula (≈ 0 bar).');
+bd('rel','Hidráulica','Válvula limitadora (alivio) normalmente cerrada. La flecha desplazada indica que en reposo no pasa flujo; abre cuando la presión de entrada vence el resorte y descarga a tanque. Protege el circuito.');
+bd('dcv','Hidráulica','Válvula 4/3 de tres cuadrados = tres posiciones. Las vías se dibujan en reposo (centro). Centro cerrado bloquea todo, tándem lleva P a T (la bomba descarga), abierto comunica todo. Flechas cruzadas: P a B y A a T; rectas: P a A y B a T.');
+bd('cyl','Hidráulica','Cilindro de doble efecto. Presión por el lado cabeza (C) extiende; por el lado vástago (R) retrae. La doble línea es el vástago.');
+bd('mot','Hidráulica','Motor hidráulico de un sentido. El triángulo apunta hacia dentro: el fluido entra y entrega par al eje.');
+bd('chk','Hidráulica','Válvula antirretorno (bloqueo): deja pasar el flujo de la entrada a la salida y lo bloquea en sentido contrario.');
+bd('flt','Hidráulica','Filtro. El rombo con línea de trazos representa el elemento filtrante que retiene contaminantes.');
+bd('gau','Hidráulica','Manómetro: indica la presión de la línea a la que se conecta.');
+const X=(id,n,cat,desc,svg)=>reg(id,n,cat,desc,'0 0 120 70',svg,0);
+X('red','Válvula reductora de presión','Hidráulica','Normalmente abierta. El piloto se toma de la salida: si la presión de salida supera el ajuste del resorte, el carrete cierra y la mantiene estable.','<path d="M35 15H75V55H35zM55 0V15M55 55V70M55 50V20" marker-end="url(#h)" /><path d="M75 35H80L83 29 89 41 95 29 98 35H105" /><path class="ds" d="M55 8H22V35H35" />');
+X('chp','Antirretorno pilotada','Hidráulica','Antirretorno con línea piloto (trazos). Con presión piloto se abre y permite también el flujo inverso; sostiene cargas.','<path d="M0 35H40M40 35L50 27M40 35L50 43M60 35H120" /><circle cx="55" cy="35" r="5" /><path d="M30 14H85V56H30z" /><path class="ds" d="M30 20H10" />');
+X('or','Selector O (OR)','Ambas','La bola cierra el lado de menor presión y deja pasar la mayor a la salida común. Equivale a una función lógica O.','<circle cx="60" cy="40" r="7" /><path d="M10 40H30M30 28L42 40 30 52M110 40H90M90 28L78 40 90 52M60 33V8" />');
+X('ori','Orificio y estrangulación','Ambas','Dos arcos enfrentados: orificio fijo. Con flecha diagonal: regulable. Genera caída de presión y limita el caudal (velocidad del actuador).','<path d="M5 35H115M52 25Q60 35 52 45M68 25Q60 35 68 45M44 52L76 18" marker-end="url(#h)" />');
+X('acu','Acumulador','Hidráulica','Almacena energía con gas (N2) y fluido separados. Amortigua picos de presión y compensa fugas. Hay que descargarlo antes de intervenir.','<circle cx="60" cy="30" r="22" /><path d="M38 30H82M60 52V70" />'+TX(53,26,'N2'));
+X('cs','Cilindro simple efecto con resorte','Ambas','Un solo puerto con presión; el resorte devuelve el vástago al quitar la presión.','<path d="M25 18H95V52H25zM80 18V52M80 35H5M28 27H33L36 22 42 32 48 22 54 32 60 22 66 32 72 27H80M88 52V66" />');
+X('cmp','Compresor neumático','Neumática','Círculo con triángulo vacío: el vacío indica fluido compresible (aire). Los símbolos hidráulicos usan el triángulo relleno.','<circle cx="60" cy="38" r="22" /><path d="M60 16L50 36H70zM60 16V4M60 60V70M82 36H112M82 40H112" />');
+X('fr','Unidad de mantenimiento','Neumática','Rombo: acondicionamiento (filtro, regulador, lubricador). Prepara el aire comprimido antes de los actuadores.','<path d="M5 35H35L60 10 85 35 60 60 35 35M85 35H115" />');
+X('esc','Escape','Neumática','Triángulo: salida de aire a la atmósfera (sin rosca). Con línea debajo: escape roscado para silenciador.','<path d="M60 0V26M42 26H78L60 50z" />');
+X('act','Mandos: solenoide, resorte, piloto','Ambas','Rectángulo con diagonal: electroimán. Zigzag: retorno por muelle. Triángulo relleno con trazos: pilotaje hidráulico. Se dibujan en los extremos de la válvula.','<path d="M10 20H30V50H10zM10 50L30 20M40 35H44L47 28 53 42 59 28 65 42 68 35H72M97 35H115" /><path class="f" d="M85 35L97 28V42z" />');
+const Y=(id,n,cat,desc,svg)=>reg(id,n,cat,desc,'0 0 120 76',svg,0);
+const DIA='<path d="M5 38H35L60 13 85 38 60 63 35 38M85 38H115" />';
+const VV=(T,Bn,pos,rs,lab)=>{const S=26,n=pos.length,x0=60-n*S/2,P=(sq,r)=>{const t=r[0]=='t',k=t?T:Bn,j=+r.slice(1);return[x0+sq*S+(j+.5)/k*S,t?22:48]};
+ let s=`<path d="M${x0} 22h${n*S}v26h${-n*S}z${[...Array(n-1)].map((_,i)=>`M${x0+(i+1)*S} 22v26`).join('')}" />`;
+ pos.forEach((it,sq)=>it.split(' ').forEach(w=>{if(w[0]=='x'){const p=P(sq,w.slice(1));s+=bk(p[0],p[1],w[1]=='t'?1:-1)}else{const[a,b]=w.split('>'),A=P(sq,a),Z=P(sq,b);s+=ar(A[0],A[1],Z[0],Z[1])}}));
+ for(let j=0;j<T;j++){const p=P(rs,'t'+j);s+=`<path d="M${p[0]} 22V8" />`+TX(p[0]-3,6,lab[0][j])}
+ for(let j=0;j<Bn;j++){const p=P(rs,'b'+j);s+=`<path d="M${p[0]} 48V62" />`+TX(p[0]-3,72,lab[1][j])}
+ return s};
+Y('uni','Unión de tuberías','Conexión','Punto relleno: las líneas están unidas y comparten fluido.','<path d="M10 38H110M60 38V10" /><circle class=f cx=60 cy=38 r=3 />');
+Y('cru','Cruce de tuberías','Conexión','Cruce sin punto: no hay comunicación entre las líneas.','<path d="M10 38H110M60 10V66" />');
+Y('man','Manguera','Conexión','Conexión flexible entre componentes que se mueven entre sí.','<path d="M5 45H45M75 45H115M45 45Q60 10 75 45" />');
+Y('rot','Acople rotante','Conexión','Permite girar la línea sin torcerla.','<path d="M5 38H44M76 38H115" /><circle cx=60 cy=38 r=16 />');
+Y('ele','Línea eléctrica','Conexión','Señal o alimentación eléctrica (solenoides, sensores).','<path d="M70 8L48 38H72L50 68" />');
+Y('sil','Silenciador','Neumática','Reduce el ruido del escape de aire.','<path d="M5 38H25M25 20H85V56H25zM35 20V56M85 20L105 38 85 56" />');
+Y('fue','Fuente de presión','Conexión','Fuente hidráulica o neumática de alimentación.','<path d="M10 38H44" /><circle cx=56 cy=38 r=12 /><circle class=f cx=56 cy=38 r=2.5 />');
+Y('ccl','Conexión de presión cerrada','Conexión','Puerto de presión taponado.','<path d="M10 38H60M60 26L84 50M84 26L60 50" />');
+Y('aqr','Acople rápido acoplado','Conexión','Sin retención: acoplado, la línea queda continua.','<path d="M5 38H45M45 26L65 38 45 50M70 26V50M70 38H115" />');
+Y('aqd','Acople rápido desacoplado','Conexión','Mitad desacoplada: línea abierta o, con retención, cerrada.','<path d="M5 38H45M45 26L65 38 45 50M70 26V50" />');
+Y('uop','Unidad operacional','Conexión','Recuadro de trazos que agrupa componentes en una unidad.','<rect class=ds x=22 y=14 width=76 height=48 />');
+Y('mel','Motor eléctrico','Conexión','Accionamiento eléctrico del eje de una bomba o compresor.','<circle cx=50 cy=38 r=20 />'+TX(46,42,'M')+'<path d="M70 36H105M70 40H105" />');
+Y('mci','Motor de combustión interna','Conexión','Motor diésel que acciona la bomba.','<path d="M30 18H72V58H30z" />'+TX(48,42,'M')+'<path d="M72 36H105M72 40H105" />');
+Y('lub','Lubricador','Neumática','Añade aceite en neblina al aire comprimido.',DIA+'<path d="M52 28L60 20 68 28" />');
+Y('sec','Secador','Neumática','Elimina la humedad del aire.',DIA+'<path d="M52 32L60 26 68 32M52 46L60 52 68 46" />');
+Y('dre','Drenador de condensado','Neumática','Evacúa el agua acumulada (manual o automático).',DIA+'<path d="M52 52L60 60 68 52z" />');
+Y('ref','Refrigerador','Ambas','Rombo con flechas: disipa calor del fluido.',DIA+ar(48,50,44,70)+ar(72,50,76,70));
+Y('ter','Termómetro','Ambas','Mide la temperatura del fluido.','<circle cx=60 cy=30 r=16 /><path d="M60 46V72M60 22V36" />');
+Y('cau','Caudalímetro','Ambas','Mide el caudal que pasa por la línea.','<path d="M5 38H35M85 38H115" /><circle cx=60 cy=38 r=25 /><path d="M40 28Q60 38 80 28M40 48Q60 38 80 48" />');
+Y('ind','Indicador óptico','Ambas','Lámpara o indicador visual de estado.','<circle cx=60 cy=30 r=16 /><path d="M49 19L71 41M71 19L49 41M60 46V72" />');
+Y('sen','Sensor','Ambas','Rombo con flecha: sensor general (presión, temperatura, nivel, caudal).','<path d="M60 63V74M60 63L35 38 60 13 85 38z" />'+ar(47,51,70,28));
+Y('pre','Presostato','Ambas','Interruptor que se activa al alcanzar una presión.','<path d="M5 50H30M30 20H70V60H30zM70 40H85L92 32 99 48 106 32 113 40" />'+ar(40,50,60,28));
+Y('pvr','Bomba de caudal variable','Hidráulica','La flecha diagonal indica desplazamiento regulable.','<circle cx=60 cy=40 r=20 /><path class=f d="M60 20L51 42H69z" /><path d="M60 20V6M60 60V72M80 38H108M80 42H108" />'+ar(42,58,82,18));
+Y('pbi','Bomba bidireccional','Hidráulica','Entrega caudal por cualquiera de sus puertos según el giro.','<circle cx=60 cy=38 r=20 /><path class=f d="M60 18L52 36H68zM60 58L52 40H68z" /><path d="M60 18V4M60 58V72" />');
+Y('mbi','Motor hidráulico 2 sentidos','Hidráulica','Dos triángulos hacia dentro: gira en ambos sentidos.','<circle cx=60 cy=38 r=20 /><path class=f d="M52 20H68L60 36zM52 56H68L60 40z" /><path d="M60 4V18M60 58V72" />');
+Y('mne','Motor neumático','Neumática','Triángulo vacío hacia dentro: gira con aire comprimido.','<circle cx=60 cy=38 r=20 /><path d="M52 20H68L60 36z" /><path d="M60 4V18M60 58V72M80 36H108M80 40H108" />');
+Y('cse','Cilindro simple efecto (retorno externo)','Ambas','Un solo puerto; el retorno lo hace una fuerza externa o el peso.','<path d="M25 20H95V54H25zM80 20V54M80 37H5M88 54V68" />');
+Y('cde','Cilindro doble efecto','Ambas','Dos puertos: extiende y retrae con presión.','<path d="M25 20H95V54H25zM45 20V54M45 37H115M35 54V68M85 54V68" />');
+Y('cdv','Cilindro doble vástago','Ambas','Misma fuerza y velocidad en ambos sentidos.','<path d="M25 20H95V54H25zM60 20V54M5 37H115M35 54V68M85 54V68" />');
+Y('cam','Cilindro con amortiguación ajustable','Ambas','Frena el émbolo al final de carrera; la flecha indica ajuste.','<path d="M25 20H95V54H25zM45 20V54M45 37H115M35 54V68M85 54V68" /><rect x=45 y=30 width=8 height=14 />'+ar(36,58,70,16));
+Y('cte','Cilindro telescópico','Hidráulica','Etapas anidadas: gran carrera con poco largo retraído.','<path d="M20 18H60V56H20zM60 26H85V48H60zM85 31H112V43H85zM30 56V68" />');
+Y('csv','Cilindro sin vástago','Ambas','El carro se mueve sin vástago saliente; ahorra espacio.','<path d="M15 20H105V56H15zM45 14H75V20M50 26H70V50H50zM28 56V68M92 56V68" />');
+Y('bas','Cilindro basculante','Ambas','Actuador giratorio de ángulo limitado.','<path d="M50 14H70Q96 38 70 62H50zM50 30H30M50 46H30" />');
+Y('mul','Multiplicador de presión','Ambas','Convierte presión baja en alta mediante diferencia de áreas.','<path d="M20 18H72V58H20zM72 28H100V48H72zM40 18V58M72 38H112M30 58V70" />');
+Y('v22c','Válvula 2/2 normalmente cerrada','Ambas','Dos vías, dos posiciones. En reposo no pasa flujo.',VV(1,1,['b0>t0','xt0 xb0'],1,[['2'],['1']]));
+Y('v22a','Válvula 2/2 normalmente abierta','Ambas','En reposo deja pasar el flujo de 1 a 2.',VV(1,1,['xt0 xb0','b0>t0'],1,[['2'],['1']]));
+Y('v32a','Válvula 3/2 normalmente abierta','Ambas','En reposo 1 comunica con 2 y la vía 3 está bloqueada.',VV(1,2,['t0>b1 xb0','b0>t0 xb1'],1,[['2'],['1','3']]));
+Y('v32c','Válvula 3/2 normalmente cerrada','Ambas','En reposo 1 bloqueada y 2 comunica con el escape 3.',VV(1,2,['b0>t0 xb1','xb0 t0>b1'],1,[['2'],['1','3']]));
+Y('v42','Válvula 4/2','Ambas','Cuatro vías, dos posiciones: invierte el sentido del actuador.',VV(2,2,['b0>t1 t0>b1','b0>t0 t1>b1'],1,[['4','2'],['1','3']]));
+Y('v43c','Válvula 4/3 neutra cerrada','Ambas','Centro cerrado: todas las vías bloqueadas en reposo.',VV(2,2,['b0>t1 t0>b1','xt0 xt1 xb0 xb1','b0>t0 t1>b1'],1,[['4','2'],['1','3']]));
+Y('v43e','Válvula 4/3 neutra en escape','Ambas','Centro con A y B a escape y P bloqueada: el actuador queda libre.',VV(2,2,['b0>t1 t0>b1','xb0 t0>b1 t1>b1','b0>t0 t1>b1'],1,[['4','2'],['1','3']]));
+Y('v52','Válvula 5/2','Neumática','Cinco vías, dos posiciones: 1 presión, 2 y 4 trabajo, 3 y 5 escapes.',VV(2,3,['b1>t1 t0>b0 xb2','b1>t0 t1>b2 xb0'],1,[['4','2'],['5','1','3']]));
+Y('v53','Válvula 5/3 centro cerrado','Neumática','Tres posiciones; en el centro todo queda bloqueado.',VV(2,3,['b1>t1 t0>b0 xb2','xt0 xt1 xb0 xb1 xb2','b1>t0 t1>b2 xb0'],1,[['4','2'],['5','1','3']]));
+const VE='<path d="M105 22V54" />';
+Y('pul','Mando manual / pulsador','Mando','Mando manual general; se dibuja en el extremo de la válvula.',VE+'<path d="M105 28H70V48H105" />');
+Y('set','Botón seta','Mando','Pulsador de cabeza grande (emergencia o accionamiento rápido).',VE+'<path d="M105 38H75M75 22Q50 38 75 54" />');
+Y('pal','Mando por palanca','Mando','Accionamiento manual con palanca.',VE+'<path d="M105 28H70V48H105M70 38H55V16" />');
+Y('ped','Mando por pedal','Mando','Accionamiento con el pie.',VE+'<path d="M105 28H70V48H105M70 48L48 68H62" />');
+Y('rod','Rodillo palpador','Mando','Accionamiento mecánico por leva o rodillo.',VE+'<path d="M105 38H75" /><circle cx=68 cy=38 r=7 /><circle class=f cx=68 cy=38 r=2 />');
+Y('cie','Válvula de cierre','Ambas','Dos triángulos enfrentados: corte manual de la línea.','<path d="M5 38H35M85 38H115M35 24V52L60 38zM85 24V52L60 38z" />');
+Y('ere','Escape rápido','Neumática','Evacúa el aire del cilindro directo a la atmósfera para aumentar la velocidad.','<path d="M5 38H35M85 38H115M35 38L48 30M35 38L48 46" /><circle cx=54 cy=38 r=5 /><path d="M59 38H85M80 52H102L91 66z" />');
+Y('and','Válvula Y (AND)','Neumática','La salida solo aparece si hay presión en las dos entradas.','<path d="M10 38H34M110 38H86M60 12V30M34 26L48 38 34 50M86 26L72 38 86 50M48 38H72" />');
+Y('sqv','Válvula de secuencia','Hidráulica','Abre al alcanzar el ajuste y pasa el flujo a otra etapa, no a tanque.','<path d="M30 20H70V56H30zM50 6V20M50 56V70M42 50V26" marker-end="url(#h)" /><path d="M70 38H76L79 32 85 44 91 32 94 38H100" /><path class=ds d="M50 64H20V38H30" />');
+bd('v22','Hidráulica','Válvula 2/2 con solenoide y resorte, normalmente cerrada. En la pizarra, energiza el solenoide para abrir el paso de P a A.');
+bd('v32','Hidráulica','Válvula 3/2 con solenoide y resorte. En reposo A comunica con T (descarga); energizada, P pasa a A. Úsala para mandar un cilindro de simple efecto.');
+const FR='<rect class=ds x=3 y=8 width=114 height=60 /><path d="M0 38H14M32 38H48M72 38H84M102 38H120M14 38L23 29 32 38 23 47zM48 26H72V50H48z" />'+ar(60,46,60,30);
+Y('fr1','Filtro + regulador','Neumática','Combinación de filtro y regulador de presión dentro de una unidad de mantenimiento.',FR+'<path d="M84 38H102" />');
+Y('fr2','Filtro + regulador + lubricador','Neumática','Unidad de mantenimiento completa: filtra, regula la presión y lubrica el aire.',FR+'<path d="M84 38L93 29 102 38 93 47zM88 33L93 28 98 33" />');
+Y('fr3','Filtro + separador de neblina + regulador','Neumática','Filtro, separador de neblina de aceite y regulador de presión.',FR+'<path d="M84 38L93 29 102 38 93 47zM88 41Q93 48 98 41" />');
+Y('pa1','Pinza angular simple efecto','Neumática','Cilindro con resorte que abre y cierra dos mordazas en ángulo.','<path d="M40 22H92V54H40zM45 38H50L53 31 59 45 65 31 71 45 77 31 80 38H92M92 38L110 26M92 38L110 50" />');
+Y('pa2','Pinza paralela simple efecto','Neumática','Mordazas que se desplazan en paralelo; el resorte devuelve a la posición de reposo.','<path d="M40 22H92V54H40zM45 38H50L53 31 59 45 65 31 71 45 77 31 80 38H92M40 38H18M18 24V52M10 24H26" />');
+Y('pa3','Pinza angular doble efecto','Neumática','Abre y cierra con aire en ambos sentidos.','<path d="M40 22H92V54H40zM60 22V54M92 38L110 26M92 38L110 50M50 54V68M80 54V68" />');
+Y('pa4','Pinza paralela doble efecto','Neumática','Mordazas paralelas controladas con aire en ambos sentidos.','<path d="M40 22H92V54H40zM60 22V54M40 38H18M18 24V52M10 24H26M50 54V68M80 54V68" />');
+Y('cnt','Contador neumático de impulsos','Neumática','Cuenta impulsos de presión; se repone manual o neumáticamente.','<circle cx=40 cy=38 r=14 /><path d="M54 24H100V52H54zM100 34H112M100 42H112M8 38H26" />');
+Y('cnd','Contador diferencial','Neumática','Suma y resta impulsos con dos entradas.','<circle cx=40 cy=38 r=14 /><path d="M54 24H100V52H54zM100 38H112M8 30H26M8 46H26" />');
+Y('eyv','Eyector de vacío','Neumática','Genera vacío por efecto Venturi con aire comprimido (1 presión, 3 escape, V vacío).','<path d="M30 24H90V50H30zM48 24Q60 36 72 24M48 50Q60 38 72 50M60 50V70M16 36H30M90 36H104" />'+TX(64,68,'V'));
+Y('eys','Eyector de vacío con silenciador','Neumática','Igual que el eyector, con silenciador incorporado en el escape.','<path d="M20 24H72V50H20zM36 24Q46 36 56 24M36 50Q46 38 56 50M46 50V70M8 36H20M72 24H108V50H72" />'+TX(50,68,'V'));
+Y('lpp','Válvula limitadora pilotada','Hidráulica','Alivio de dos etapas: una pequeña válvula piloto fija la presión de apertura de la principal.','<path d="M10 24H48V60H10zM29 8V24M29 60V74M21 54V30" marker-end="url(#h)" /><path d="M66 28H84V50H66zM75 28V14H29M104 39H100L98 35 94 43 90 35 88 39H84" /><path class=ds d="M29 68H4V42H10M48 42H66" />');
+Y('rg3','Reductora de presión de 3 vías','Ambas','Reduce la presión de salida y descarga el exceso por el escape.','<path d="M35 18H75V54H35zM55 4V18M55 54V68M55 48V24M43 54V64M38 64H48L43 71zM75 36H79L82 30 88 42 94 30 97 36H104" /><path class=ds d="M55 10H22V36H35" />');
+Y('ecd','Válvula estranguladora unidireccional','Ambas','Regula el caudal en un sentido; en el contrario pasa libre por el antirretorno.','<rect x=18 y=8 width=84 height=60 /><path d="M5 38H18M102 38H115M26 38V24H44M26 38V52H44M94 38V24H76M94 38V52H76M62 24H76M52 46Q60 52 52 58M68 46Q60 52 68 58M46 60L74 44" /><circle cx=58 cy=24 r=4 />');
+Y('dep','Depósito (general)','Ambas','Recipiente o tanque; el símbolo general no distingue el fluido.','<path d="M5 38H30" /><rect x=30 y=20 width=80 height=36 rx=16 />');
+Y('deh','Depósito hidráulico','Hidráulica','Triángulo relleno: el recipiente contiene aceite.','<path d="M5 38H30" /><rect x=30 y=20 width=80 height=36 rx=16 /><path class=f d="M36 38L48 31V45z" />');
+Y('den','Depósito neumático','Neumática','Triángulo vacío: el recipiente contiene aire comprimido.','<path d="M5 38H30" /><rect x=30 y=20 width=80 height=36 rx=16 /><path d="M36 38L48 31V45z" />');
+Y('pbv','Bomba bidireccional variable','Hidráulica','Caudal regulable que puede salir por cualquiera de los dos puertos.','<circle cx=60 cy=38 r=20 /><path class=f d="M60 18L52 36H68zM60 58L52 40H68z" /><path d="M60 18V4M60 58V72" />'+ar(40,60,84,16));
+Y('bmo','Bomba y motor (mecanismo)','Hidráulica','Bomba y motor hidráulico acoplados en un mismo mecanismo.','<circle cx=42 cy=38 r=18 /><circle cx=78 cy=38 r=18 /><path class=f d="M42 20L36 34H48zM78 56L72 42H84z" /><path d="M5 36H24M5 40H24M96 36H115M96 40H115M42 20V8M78 56V70" />');
+Y('cdf','Cilindro diferencial','Ambas','Vástago grueso: áreas distintas en cada cámara, por lo que fuerza y velocidad difieren según el sentido.','<path d="M25 20H95V54H25zM45 20V54M45 35H115M45 40H115M35 54V68M85 54V68" />');
+Y('cpm','Cilindro de posición múltiple','Ambas','Varios émbolos en serie que permiten varias posiciones fijas.','<path d="M15 24H105V52H15zM45 24V52M60 24V52M75 24V52M5 38H115M30 52V66M90 52V66" />');
+Y('chn','Cilindro hidroneumático','Hidráulica','Triángulos rellenos en los puertos: el cilindro trabaja con aceite.','<path d="M15 20H105V54H15zM60 20V54M5 37H115" /><path class=f d="M30 68L22 54H38zM90 68L82 54H98z" />');
+Y('clc','Cilindro con lectura de carrera','Ambas','Incluye sensor que informa la posición del vástago.','<path d="M25 20H95V54H25zM45 20V54M45 37H115M5 37H25" />'+ar(8,50,22,26));
+Y('cbl','Cilindro con bloqueo','Ambas','Dispositivo de bloqueo (cuadro con X) que sostiene el vástago en posición.','<path d="M25 20H95V54H25zM45 20V54M45 37H115M25 20H45V54H25zM25 20L45 54M45 20L25 54M35 54V68M85 54V68" />');
+Y('cri','Cilindro con regulador de caudal integrado','Ambas','Estranguladores integrados en los puertos para regular la velocidad.','<path d="M25 20H95V54H25zM45 20V54M45 37H115M30 54V60M80 54V60" /><rect x=22 y=60 width=16 height=12 /><rect x=72 y=60 width=16 height=12 />');
+Y('cmg','Cilindro sin vástago de arrastre magnético','Ambas','El carro exterior se mueve acoplado magnéticamente al émbolo interno.','<path d="M15 24H105V56H15zM45 30H75V50H45zM48 8H72V16H48M28 56V68M92 56V68" />');
+Y('mbq','Mando con bloqueo','Mando','Mando manual que queda enclavado en la posición.',VE+'<path d="M105 28H70V48H105M70 38H55M52 32L58 38 52 44" />');
+Y('mue','Muelle','Mando','Retorno mecánico por resorte.',VE+'<path d="M105 38H90L86 30 78 46 70 30 62 46 58 38" />');
+Y('pap','Palpador','Mando','Accionamiento mecánico general por contacto.',VE+'<path d="M105 28H72Q58 38 72 48H105" />');
+Y('eb1','Electroimán de una bobina','Mando','Un solenoide acciona el carrete en un sentido.',VE+'<path d="M105 38H95M95 26H70V50H95M70 50L95 26" />');
+Y('eb2','Electroimán de dos bobinas','Mando','Dos bobinas actuando de forma opuesta.',VE+'<path d="M105 38H95M95 26H70V50H95M70 50L95 26M70 26L95 50" />');
+Y('epi','Electroválvula con válvula de pilotaje','Mando','Control combinado: el solenoide opera una válvula piloto que mueve el carrete principal.',VE+'<path d="M105 38H95M95 26H70V50H95M70 50L95 26M70 38H52" /><path class=f d="M52 38L44 32V44z" />');
+Y('pnu','Presurizado neumático','Mando','Triángulo vacío: mando por presión de aire.',VE+'<path d="M105 38H70M70 38L56 30V46z" />');
+Y('phi','Presurizado hidráulico','Mando','Triángulo relleno: mando por presión de aceite.',VE+'<path d="M105 38H70" /><path class=f d="M70 38L56 30V46z" />');
+bd('sqs','Hidráulica','Simulable. Abre el paso de I a O solo cuando la presión de entrada alcanza el ajuste. Hace que un segundo actuador se mueva después del primero. Si su ajuste es mayor que el del alivio, nunca abre.');
+bd('rdv','Hidráulica','Simulable. Limita la presión aguas abajo al valor de ajuste; aguas arriba sigue la presión del sistema. Conecta un manómetro a cada lado para verlo.');
+bd('rl2','Hidráulica','Simulable. Limitadora pilotada de dos etapas: se comporta como el alivio, con una presión de apertura más estable.');
+let CF='';const showL=q=>{$('#gl').innerHTML=L.filter(o=>(!CF||o.cat==CF)&&(!q||(o.n+o.cat+o.desc).toLowerCase().includes(q))).map(o=>`<div class=cd><svg viewBox="${o.vb}">${o.svg}</svg><span class=tag>${o.cat}</span><h3>${o.n}</h3><p>${o.desc}</p>${o.add?`<button data-add=${o.id}>Usar en la pizarra</button>`:''}</div>`).join('')};
+showL('');$('#sq').oninput=e=>showL(e.target.value.toLowerCase());
+$('#pal').innerHTML=L.filter(o=>o.add).map(o=>`<button data-add=${o.id}>+ ${o.n}</button>`).join('');
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x==b));$$('main>section').forEach(s=>s.hidden=s.id!=b.dataset.t);if(b.dataset.t=='bd')render()});
+// ---------- pizarra
+let comps=[],wires=[],n=0,sel=null,pend=null,del=0,dr=null,last='',rb=null,hot=0;
+const B=$('#b');
+const add=(t,x,y)=>{const id='c'+(++n);comps.push({id,t,x,y,s:{...C[t].s}});return id};
+const rm=id=>{comps=comps.filter(c=>c.id!=id);wires=wires.filter(w=>!w[0].startsWith(id+'.')&&!w[1].startsWith(id+'.'))};
+document.addEventListener('click',e=>{const t=e.target.dataset&&e.target.dataset.add;if(!t)return;add(t,30+(n%6)*50,30+(n%5)*50);document.querySelector('nav button[data-t=bd]').click()});
+const pos=k=>{const [i,p]=k.split('.'),c=comps.find(c=>c.id==i),q=C[c.t].p[p];return[c.x+q[0],c.y+q[1],q[2]]};
+function route(a,b,i){const [x1,y1,d1]=a,[x2,y2,d2]=b,s=14,v={u:[0,-s],d:[0,s],l:[-s,0],r:[s,0]},a1=[x1+v[d1][0],y1+v[d1][1]],b1=[x2+v[d2][0],y2+v[d2][1]],ver=d1=='u'||d1=='d',ln=(i%3)*6;let m;
+ if(ver){const y=d1==d2?(d1=='u'?Math.min(a1[1],b1[1])-ln:Math.max(a1[1],b1[1])+ln):0,xm=(a1[0]+b1[0])/2;m=d1==d2?[[a1[0],y],[b1[0],y]]:(d2=='u'||d2=='d')?[[xm,a1[1]],[xm,b1[1]]]:[[b1[0],a1[1]]]}
+ else{const x=d1==d2?(d1=='l'?Math.min(a1[0],b1[0])-ln:Math.max(a1[0],b1[0])+ln):0,ym=(a1[1]+b1[1])/2;m=d1==d2?[[x,a1[1]],[x,b1[1]]]:[[a1[0],ym],[b1[0],ym]]}
+ return'M'+[[x1,y1],a1,...m,b1,[x2,y2]].map(q=>q.join(' ')).join('L')}
+function sim0(en){
+ const par={},f=k=>{if(!(k in par))par[k]=k;return par[k]==k?k:(par[k]=f(par[k]))};
+ comps.forEach(c=>Object.keys(C[c.t].p).forEach(p=>f(c.id+'.'+p)));
+ wires.forEach(w=>{par[f(w[0])]=f(w[1])});
+ const E=[],Tk=new Set,PU=new Set,rel=[],act=[],sq=[],rd=[];
+ comps.forEach(c=>{const k=C[c.t],q=p=>f(c.id+'.'+p);
+  (k.l?k.l(c.s):[]).forEach(e=>E.push([q(e[0]),q(e[1]),e[2]||0]));
+  if(c.t=='tank')Tk.add(q('T'));if(c.t=='pump'&&c.s.on)PU.add(q('P'));
+  if(c.t=='rel'||c.t=='rl2')rel.push([c,q('I'),q('O')]);if(c.t=='sqs'){sq.push([c,q('I'),q('O')]);if(en.has(c.id))E.push([q('I'),q('O'),1])}if(c.t=='rdv'){E.push([q('I'),q('O'),1]);rd.push([c,q('O')])}
+  if(c.t=='cyl')act.push([c,q('C'),q('R')]);if(c.t=='mot')act.push([c,q('A'),q('B')])});
+ const Pr=new Set(PU),Dn=new Set(Tk);
+ for(let ch=1;ch;){ch=0;E.forEach(([a,b,d])=>{if(Pr.has(a)&&!Pr.has(b)){Pr.add(b);ch=1}if(!d&&Pr.has(b)&&!Pr.has(a)){Pr.add(a);ch=1}})}
+ for(let ch=1;ch;){ch=0;E.forEach(([a,b,d])=>{if(Dn.has(b)&&!Dn.has(a)){Dn.add(a);ch=1}if(!d&&Dn.has(a)&&!Dn.has(b)){Dn.add(b);ch=1}})}
+ let mode=PU.size?'':'off',p=0,mv=[],ro=[];
+ if(PU.size){
+  if([...PU].some(x=>Dn.has(x)))mode='unl';
+  else{act.forEach(([c,a,b])=>{const k=c.t=='cyl';let d=0;if(Pr.has(a)&&Dn.has(b)&&(!k||c.s.x<1))d=1;else if(Pr.has(b)&&Dn.has(a)&&(!k||c.s.x>0))d=-1;if(d)mv.push([c,d])});
+   const r=rel.filter(([c,i,o])=>Pr.has(i)&&Dn.has(o)),set=r.length?Math.min(...r.map(x=>x[0].s.set)):300;
+   if(mv.length){mode='wk';p=Math.min(60,set)}else if(r.length){mode='rl';p=set}else{mode='dead';p=300}
+   ro=r.filter(x=>p>=x[0].s.set).map(x=>x[0].id)}}
+ const cap=new Map;rd.forEach(([c,o])=>{const S=new Set([o]);for(let ch=1;ch;){ch=0;E.forEach(([a,b,d])=>{if(S.has(a)&&!S.has(b)){S.add(b);ch=1}if(!d&&S.has(b)&&!S.has(a)){S.add(a);ch=1}})}S.forEach(n=>cap.set(n,Math.min(cap.get(n)??999,c.s.set)))});
+ const R={f,Pr,Dn,p,mode,mv,ro,sq,rs:rel.length?Math.min(...rel.map(x=>x[0].s.set)):300};R.pr=k=>{const n=f(k);return Pr.has(n)&&R.mode!='unl'?Math.min(R.p,cap.get(n)??999):0};return R}
+function sim(){const en=new Set;let r=sim0(en);for(let i=0;i<3;i++){const n=r.sq.filter(([c,a])=>!en.has(c.id)&&r.Pr.has(a)&&r.p>=c.s.set).map(x=>x[0].id);if(!n.length)break;n.forEach(x=>en.add(x));r=sim0(en)}
+ if(en.size&&r.mode=='wk'){const m=Math.max(...r.sq.filter(x=>en.has(x[0].id)).map(x=>x[0].s.set));r.p=Math.min(Math.max(r.p,m),r.rs)}return r}
+const R_pr=(Pr,f,m,p,k)=>Pr.has(f(k))&&m!='unl'?p:0;
+const MSG={off:'Sin bomba encendida: agrega una bomba, un tanque y conecta el circuito.',unl:'La bomba descarga libre al tanque (≈ 0 bar): hay camino abierto de P a T.',wk:'El actuador se mueve. Presión de trabajo ≈ ',rl:'Alivio abierto: el actuador está detenido y la bomba descarga por la válvula de alivio a ',dead:'¡Sin alivio! No hay salida de flujo y la presión sube sin límite (≥ 300 bar). Conecta una válvula de alivio a tanque.'};
+function render(){
+ const R=sim(),g=k=>{const q=R.f(k);return R.Pr.has(q)?(R.mode=='unl'?'gr fl':'rd fl'):R.Dn.has(q)?'bl':'gy'};
+ let h='';
+ wires.forEach((w,i)=>{const d=route(pos(w[0]),pos(w[1]),i);h+=`<path d="${d}" class="w ${g(w[0])}" /><path d="${d}" class=wh data-w=${i} />`});
+ comps.forEach(c=>{const k=C[c.t];h+=`<g transform="translate(${c.x} ${c.y})" data-id=${c.id} class="${c.id==sel?'sl':''} ${R.ro.includes(c.id)?'op':''}"><rect width=${k.w} height=${k.h} class=bx />${k.d(c.s,R,c)}`+Object.entries(k.p).map(([p,q])=>`<circle class="pt${pend==c.id+'.'+p?' pd':''}" cx=${q[0]} cy=${q[1]} r=5 data-p=${c.id}.${p} />`).join('')+'</g>'});
+ if(pend&&rb){try{const a=pos(pend);h+=`<path d="M${a[0]} ${a[1]}L${rb.x} ${rb.y}" class=ds style="stroke:var(--ac);stroke-width:3" />`}catch(x){pend=null}}
+ B.innerHTML=h;
+ $('#st').textContent=pend?'Puerto seleccionado: toca otro puerto, o arrastra hasta él, para unirlos.':comps.length?MSG[R.mode]+(R.mode=='wk'||R.mode=='rl'?R.p+' bar.':''):'Agrega componentes con los botones o carga el ejemplo.'}
+function ctl(){const o=comps.find(c=>c.id==sel),e=$('#ct');if(!o){e.innerHTML='';return}
+ const b=(a,t)=>`<button data-a=${a}>${t}</button>`,s=o.s;
+ e.innerHTML=`<b>${C[o.t].n}</b> `+(({dcv:()=>b('p2','◀ P→B')+b('p0','Centro')+b('p1','P→A ▶')+b('ct','Centro: '+{c:'cerrado',t:'tándem',o:'abierto'}[s.ct]),rel:()=>`Ajuste ${s.set} bar `+b('dn','−20')+b('up','+20'),pump:()=>b('on',s.on?'Apagar':'Encender'),v22:()=>b('on',s.on?'Cerrar (reposo)':'Energizar solenoide'),v32:()=>b('on',s.on?'Cerrar (reposo)':'Energizar solenoide'),cyl:()=>b('rs','Retraer')})[['sqs','rdv','rl2'].includes(o.t)?'rel':o.t]||(()=>''))()+b('del','Eliminar')}
+$('#ct').onclick=e=>{const a=e.target.dataset.a,o=comps.find(c=>c.id==sel);if(!a||!o)return;
+ if(a[0]=='p')o.s.pos=+a[1];if(a=='ct')o.s.ct={c:'t',t:'o',o:'c'}[o.s.ct];if(a=='up')o.s.set=Math.min(300,o.s.set+20);if(a=='dn')o.s.set=Math.max(20,o.s.set-20);if(a=='on')o.s.on^=1;if(a=='rs')o.s.x=0;if(a=='del'){rm(o.id);sel=null}ctl();render()};
+const pt=e=>{const s=B.createSVGPoint();s.x=e.clientX;s.y=e.clientY;return s.matrixTransform(B.getScreenCTM().inverse())};
+const near=q=>{const th=20/B.getScreenCTM().a;let r=0,bd=th;comps.forEach(c=>Object.keys(C[c.t].p).forEach(p=>{const[x,y]=pos(c.id+'.'+p),d=Math.hypot(x-q.x,y-q.y);if(d<bd){bd=d;r=c.id+'.'+p}}));return r};
+const link=(a,b)=>{if(a!=b&&a.split('.')[0]!=b.split('.')[0]&&!wires.some(w=>(w[0]==a&&w[1]==b)||(w[0]==b&&w[1]==a)))wires.push([a,b])};
+B.onpointerdown=e=>{const q=pt(e),w=e.target.closest('[data-w]'),c=e.target.closest('[data-id]');
+ if(del){if(w)wires.splice(+w.dataset.w,1);else if(c){rm(c.dataset.id);sel=null;ctl()}render();return}
+ const k=near(q);
+ if(k){B.setPointerCapture(e.pointerId);if(pend&&pend!=k){link(pend,k);pend=null;rb=null;hot=0}else{pend=k;rb=q;hot=1}render();return}
+ if(c){const o=comps.find(x=>x.id==c.dataset.id);dr={o,dx:q.x-o.x,dy:q.y-o.y};sel=o.id;pend=null;ctl();B.setPointerCapture(e.pointerId);render()}else{sel=null;pend=null;ctl();render()}};
+B.onpointermove=e=>{const q=pt(e);if(dr){dr.o.x=Math.round((q.x-dr.dx)/10)*10;dr.o.y=Math.round((q.y-dr.dy)/10)*10;render()}else if(pend&&hot){rb=q;render()}};
+B.onpointerup=e=>{dr=null;if(hot){const k=near(pt(e));if(k&&k!=pend){link(pend,k);pend=null}else if(!k)pend=null;rb=null;hot=0;render()}};
+$('#dl').onclick=e=>{del^=1;e.target.textContent='Modo borrar: '+(del?'sí':'no')};
+$('#clr').onclick=()=>{comps=[];wires=[];sel=null;pend=null;ctl();render()};
+$('#demo').onclick=()=>{comps=[];wires=[];n=0;sel=null;
+ const cy=add('cyl',560,30),dv=add('dcv',400,170),pu=add('pump',60,330),re=add('rel',60,180),t2=add('tank',200,60),t1=add('tank',440,400),ga=add('gau',330,60);
+ wires=[[pu+'.P',dv+'.P'],[pu+'.P',re+'.I'],[re+'.O',t2+'.T'],[dv+'.T',t1+'.T'],[dv+'.A',cy+'.C'],[dv+'.B',cy+'.R'],[ga+'.G',dv+'.P']];ctl();render()};
+setInterval(()=>{if(!comps.length)return;const R=sim(),sg=R.mode+R.p;
+ R.mv.forEach(([c,d])=>{if(c.t=='cyl')c.s.x=Math.max(0,Math.min(1,c.s.x+d*.01));else c.s.a+=d*9});
+ if(R.mv.length||sg!=last){last=sg;render()}},40);
+// ---------- preguntas
+const Q=[
+['¿Qué representa este símbolo?','pump',['Bomba hidráulica de caudal unidireccional','Motor hidráulico de un sentido','Compresor de aire','Acumulador'],'El triángulo relleno apunta hacia la salida: es una bomba. En un motor apunta hacia dentro, y en un compresor neumático el triángulo va vacío.'],
+['En una válvula 4/3, ¿qué indican los tres cuadrados?',0,['Tres posiciones del carrete','Tres vías de entrada','Tres presiones de trabajo','Tres solenoides'],'Cada cuadrado es una posición. El primer número (4) son las vías y el segundo (3) las posiciones.'],
+['¿En qué posición se dibujan las vías (puertos) de una válvula?',0,['En la posición de reposo','En la posición accionada','En la posición izquierda siempre','En la posición con más flechas'],'Norma ISO 1219: las conexiones se dibujan en el cuadrado de reposo (junto al resorte, o el central en válvulas de tres posiciones).'],
+['Un trazo en forma de T dentro de un cuadrado indica…',0,['Vía bloqueada, no pasa fluido','Vía de escape','Conexión de dos líneas','Presión piloto'],'La T es la vía cerrada. El punto relleno, en cambio, indica canalizaciones unidas.'],
+['¿Cuándo abre una válvula de alivio normalmente cerrada?','rel',['Cuando la presión de entrada alcanza el ajuste del resorte','Cuando se energiza un solenoide','Cuando la presión baja de cero','Siempre que hay flujo'],'Abre al vencer el resorte y descarga a tanque, limitando la presión máxima del circuito.'],
+['Válvula 4/3 con centro cerrado en posición central: ¿qué pasa con el cilindro?',0,['Queda detenido y sostiene la carga','Se extiende solo','Se retrae solo','Queda libre y flotando'],'Los cuatro puertos están bloqueados. La bomba necesita un alivio (o compensación) para no sobrepresionar.'],
+['En una válvula con centro tándem, ¿qué hace la bomba en reposo?',0,['Descarga a tanque casi sin presión','Se bloquea y sube la presión','Alimenta el lado A','Alimenta el lado B'],'En tándem P se comunica con T mientras A y B quedan bloqueadas: el actuador se sostiene y la bomba no trabaja a presión.'],
+['¿Qué número identifica la conexión de presión P en la designación numérica?',0,['1','2','3','4'],'Presión = 1, trabajo = 2 y 4, escapes = 3 y 5, mando = 10, 12, 14.'],
+['¿Qué permite una válvula antirretorno?','chk',['Flujo libre en un sentido y bloqueo en el contrario','Flujo en ambos sentidos','Regular el caudal','Reducir la presión'],'La bola se separa del asiento con flujo de entrada a salida y sella en sentido contrario.'],
+['Un triángulo relleno sobre línea de trazos en el extremo de una válvula es…',0,['Pilotaje hidráulico','Un solenoide','Un resorte','Un escape neumático'],'Es el mando por presión (pilotaje) hidráulico. El triángulo vacío es presurizado neumático.'],
+['¿Qué diferencia hay entre línea piloto y línea de drenaje?',0,['Piloto: trazo largo de señal; drenaje: trazo corto de fugas a tanque','Son la misma línea','Piloto va a tanque y drenaje a la bomba','Piloto es continua'],'La piloto transmite una señal de mando; el drenaje devuelve fugas internas al tanque.'],
+['En un cilindro de doble efecto, ¿qué lado da más fuerza al extender?','cyl',['El lado cabeza (área completa del émbolo)','El lado vástago','Ambos igual','Depende solo del tanque'],'Fuerza = presión × área. El lado cabeza tiene más área que el anular del lado vástago, por eso empuja más y va más lento.'],
+['¿Quién crea la presión en un circuito hidráulico?',0,['La resistencia al flujo (carga o restricción)','La bomba por sí sola','El tanque','El filtro'],'La bomba entrega caudal. La presión aparece cuando ese caudal encuentra resistencia; el alivio fija el máximo.'],
+['¿Qué define la velocidad de un cilindro?',0,['El caudal que recibe (v = Q / A)','La presión de trabajo','El color de la línea','El ajuste del alivio'],'A igual área, más caudal significa más velocidad. La presión define la fuerza disponible.'],
+['Un cilindro de 50 cm² de área trabaja a 100 bar. ¿Qué fuerza entrega?',0,['50 kN (aprox. 5 000 kgf)','5 kN','500 kN','0,5 kN'],'F = p × A. Cada bar equivale a 10 N/cm², así que 100 bar × 50 cm² = 1 000 N/cm² × 50 cm² = 50 000 N = 50 kN.'],
+['¿Por qué el aceite hidráulico transmite potencia tan bien?',0,['Es casi incompresible','Es muy espeso siempre','Se evapora','Conduce electricidad'],'Al no comprimirse, la fuerza aplicada se transmite de inmediato (Pascal). El aire, en cambio, se comprime.'],
+['Una válvula de secuencia con ajuste mayor que el del alivio…',0,['Nunca abre','Abre siempre','Descarga a tanque','Reduce la presión'],'El alivio limita la presión antes de que la secuencia alcance su ajuste, por lo que no llega a abrir.']
+];
+let qi=0,sc=0,ans=0;
+function quiz(){const e=$('#qz'),q=Q[qi];
+ if(!q){e.innerHTML=`<h2>Resultado: ${sc} de ${Q.length}</h2><button id=rq>Reintentar</button>`;$('#rq').onclick=()=>{qi=sc=0;quiz()};return}
+ ans=0;const o=q[2].map((t,i)=>[t,i]).sort(()=>Math.random()-.5),s=q[1]?LM[q[1]]:0;
+ e.innerHTML=`<small>Pregunta ${qi+1} de ${Q.length} · aciertos ${sc}</small><h3>${q[0]}</h3>${s?`<svg class=qs viewBox="${s.vb}">${s.svg}</svg>`:''}`+o.map(([t,i])=>`<button class=qo data-i=${i}>${t}</button>`).join('')+'<div id=fb></div>';
+ $$('.qo').forEach(b=>b.onclick=()=>{if(ans)return;ans=1;const ok=b.dataset.i==0;sc+=ok;b.classList.add(ok?'ok':'no');$$('.qo').forEach(x=>{if(x.dataset.i==0)x.classList.add('ok')});$('#fb').innerHTML=`<p><b>${ok?'¡Correcto!':'No exactamente.'}</b> ${q[3]}</p><button id=nx>Siguiente</button>`;$('#nx').onclick=()=>{qi++;quiz()}})}
+const calc=()=>{const[p,d,v,q]=['k1','k2','k3','k4'].map(i=>+$('#'+i).value||0),A=Math.PI*d*d/400,Ar=Math.PI*(d*d-v*v)/400,f=x=>x.toFixed(1);$('#ko').innerHTML=`Área émbolo ${f(A)} cm², anular ${f(Ar)} cm²<br>Fuerza al extender <b>${f(p*A/100)} kN</b>, al retraer <b>${f(p*Ar/100)} kN</b><br>Velocidad al extender <b>${f(q*10000/(60*A))} mm/s</b>, al retraer <b>${f(q*10000/(60*Ar||1))} mm/s</b><br>Potencia hidráulica <b>${f(p*q/600)} kW</b>`};
+['k1','k2','k3','k4'].forEach(i=>$('#'+i).oninput=calc);calc();
+const go=t=>{document.querySelector('nav button[data-t='+t+']').click();scrollTo(0,0)};
+const MN=[['Navegación',[['Inicio','hm'],['Símbolos','lib'],['Pizarra','bd'],['Teoría','th'],['Preguntas','qz']]],['Símbolos por categoría',['Todas','Hidráulica','Neumática','Conexión','Mando','Ambas'].map(c=>[c,'c:'+c])],['Pizarra',[['Cargar ejemplo','x:demo'],['Limpiar pizarra','x:clr']]],['Teoría',['Fluido','Presión','Flujo','Potencia','Seguridad','Calculadora'].map(c=>[c,'t:'+c])],['App',[['Instalar app','i'],['Acerca del creador','a']]]];
+$('#dw').innerHTML='<div class=pn>'+MN.map(([t,a])=>`<h4>${t}</h4>`+a.map(([n,k])=>`<button data-k="${k}">${n}</button>`).join('')).join('')+'<button data-k=x>Cerrar menú</button></div>';
+$('#mn').onclick=()=>{$('#dw').hidden=!$('#dw').hidden};
+$('#dw').onclick=e=>{const k=e.target.dataset.k;if(e.target.id=='dw'||k=='x'){$('#dw').hidden=1;return}if(!k)return;$('#dw').hidden=1;const[a,b]=k.split(':');
+ if(k=='i')$('#ins').click();else if(k=='a'){go('hm');$('#ab').scrollIntoView()}
+ else if(a=='c'){CF=b=='Todas'?'':b;go('lib');showL($('#sq').value.toLowerCase())}
+ else if(a=='x'){go('bd');$('#'+b).click()}
+ else if(a=='t'){go('th');const h=[...$$('#th h3')].find(x=>x.textContent.toLowerCase().includes(b.toLowerCase()));if(h)h.scrollIntoView()}
+ else go(k)};
+document.addEventListener('click',e=>{const g=e.target.dataset&&e.target.dataset.go;if(g)go(g)});
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+if(matchMedia('(display-mode: standalone)').matches)$('#ins').hidden=1;
+$('#ins').onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null}else $('#md').hidden=false};
+$('#mc').onclick=()=>{$('#md').hidden=true};
+addEventListener('appinstalled',()=>{$('#ins').hidden=1});
+quiz();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>

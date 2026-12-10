@@ -1,0 +1,36 @@
+{
+  "name": "Laboratorio de simbología hidráulica",
+  "short_name": "Simbología",
+  "description": "Símbolos hidráulicos y neumáticos ISO 1219: biblioteca, pizarra de simulación, teoría y preguntas.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b3d91",
+  "theme_color": "#0b3d91",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
